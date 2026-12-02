@@ -1,16 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-class UserModel {
-  final int? id;
-  final String? name;
-  final String? phone;
- UserModel({
-    required this.id,
-   required this.name,
-    required this.phone,
-}
-     );
-}
+
+import '../../models/users/users.dart';
+
 class User extends StatelessWidget {
   List<UserModel> Userss = [
 UserModel (id: 1, name: "Mohamed", phone: "011"

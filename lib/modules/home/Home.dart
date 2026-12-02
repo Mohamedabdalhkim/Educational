@@ -133,6 +133,17 @@ body: Column(
           ],
         ),
       ),
+    ),
+
+    Card(
+      child: ListTile(
+        leading: CircleAvatar(
+          radius: 30,
+      ),
+        title: Text("Mohamed Abd Alhakim"),
+        subtitle: Text("Flutter Developer"),
+        trailing: Icon(Icons.arrow_forward_ios),
+      ),
     )
   ]
 ),

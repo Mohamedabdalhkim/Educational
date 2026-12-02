@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'BMI_RES.dart';
+import '../bmi_res/BMI_RES.dart';
 
 class bmiScreen extends StatefulWidget{
   @override
