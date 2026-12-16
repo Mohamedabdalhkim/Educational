@@ -28,6 +28,9 @@ class dataupdate extends appstates{
 class datadelet extends appstates{
 
 }
+class ChangeThemeState extends appstates{
+
+}
 
 
 

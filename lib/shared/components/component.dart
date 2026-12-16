@@ -3,6 +3,9 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:flutter/material.dart';
 import 'package:project/shared/cubit_2/cubit_2.dart';
 
+import '../../layout/news_layout/cubit_3/news_cubit.dart';
+import '../../modules/web_view/web_view.dart';
+
 Widget mainbotton({
   required double width,
   Color color = Colors.lightBlue,
@@ -35,7 +38,7 @@ Widget defaultFormField({
   required TextInputType type,
   ValueChanged<String>? onSubmit,
   ValueChanged<String>? onChange,
-  VoidCallback? onTap,
+  Function? onTap,
   bool isPassword = false,
   required IconData icon ,
   required String text,
@@ -50,7 +53,9 @@ Widget defaultFormField({
   keyboardType: TextInputType.emailAddress,
   onFieldSubmitted: onSubmit,
   onChanged: onChange,
-  onTap: onTap,
+  onTap: (){
+    onTap!();
+  },
   obscureText: isPassword,
   validator: validate,
   decoration: InputDecoration(
@@ -146,3 +151,68 @@ Widget conditionalwidget(List<Map> l)=> ConditionalBuilder(
     ),
   ),
 );
+
+Widget newbulider(artical,context){
+  // print(Theme.of(context).brightness);
+  // print(Theme.of(context).textTheme.bodyLarge?.color);
+  return InkWell(
+    onTap: (){
+      NavegatsTo(context, WebViews(artical["url"]));
+    },
+    child: Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 160,
+            height: 120,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                image: DecorationImage(image: NetworkImage("${artical["urlToImage"]}"),
+                    fit: BoxFit.cover
+                )
+            ),
+          ),
+          SizedBox(width: 20,),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("${artical["title"]}",
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style:
+                  //TextStyle(
+                  //   fontSize: 18,
+                  //   fontWeight: FontWeight.w600,
+                  //   color: newscubit.get(context).themeData == ThemeMode.dark
+                  //       ? Colors.white
+                  //       : Colors.black,
+                  // ),
+                  Theme.of(context).textTheme.bodyLarge,
+    
+                ),
+                Text("${artical["publishedAt"]}",
+                  style: TextStyle(
+                      color: Colors.grey
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+
+}
+
+void NavegatsTo (context, Widget){
+    Navigator.push(context,
+      MaterialPageRoute(builder: (context){
+        return Widget ;
+      })
+  );
+}

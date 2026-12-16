@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project/shared/cubit_2/states_2.dart';
+import 'package:project/shared/network/local/cach_helper/cach_helper.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../modules/archive/archive.dart';
@@ -17,7 +18,7 @@ class appcubit extends Cubit<appstates> {
   List<Map> donel = [];
   List<Map> arch = [];
 
-  late Database database;
+   late Database database;
 
   List <Widget> screens = [
     tasks(),
@@ -86,7 +87,7 @@ class appcubit extends Cubit<appstates> {
     required String date,
     required String time,
   }) async {
-    database.transaction((txn) {
+    await database.transaction((txn) {
       return txn
           .rawInsert(
           'INSERT INTO tasks(title,date,time,status)VALUES ("$title","$date","$time","new")')
@@ -130,5 +131,19 @@ void updatedata ({
       emit(datadelet());
     });
   }
+  ThemeMode? themeData = ThemeMode.dark;
+  bool isDark = false;
+  void changethem({bool? fromshared}) {
+    if(fromshared!=null){
+      isDark=fromshared;
+      emit(ChangeThemeState());
 
+    }
+    else{
+      isDark = !isDark;
+      Shared.setdata("isDark", isDark);
+      emit(ChangeThemeState());
+    }
+
+  }
 }

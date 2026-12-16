@@ -40,6 +40,16 @@ dependencies:
   bloc: ^9.2.2
   flutter_bloc: ^9.1.2
   customblocobserver: ^1.0.1
+  dio: ^5.11.1
+  hexcolor: ^3.1.3
+  shared_preference_app_group: ^2.1.0
+  shared_preferences: ^2.5.6
+  webview_flutter: ^4.14.1
+
+
+
+
+
 
 
 dev_dependencies:
